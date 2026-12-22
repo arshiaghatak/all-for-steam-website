@@ -40,9 +40,11 @@ function InfoBanner({ data, className = "" }: { data: InfoBannerData; className?
   return (
     <div
       data-card
-      className={`group relative overflow-hidden rounded-3xl border border-teal-400/30 bg-gradient-to-r from-teal-400/[0.08] via-ink-800 to-ink-800 ${className}`}
+      className={`group relative overflow-hidden rounded-3xl border border-teal-400/30 bg-gradient-to-r from-teal-400/[0.08] via-ink-800 to-ink-800 transition-all duration-500 hover:-translate-y-1 hover:border-teal-400/60 ${className}`}
     >
       <div className="pointer-events-none absolute -left-16 top-1/2 h-64 w-64 -translate-y-1/2 rounded-full bg-teal-400/20 blur-[100px]" />
+      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-teal-400/0 blur-3xl transition-all duration-700 group-hover:bg-teal-400/20" />
+      <div className="pointer-events-none absolute inset-0 rounded-3xl border border-transparent bg-[linear-gradient(120deg,transparent,rgba(45,212,191,0.35),transparent)] bg-[length:200%_100%] bg-[position:200%_0] opacity-0 transition-[opacity,background-position] duration-700 group-hover:opacity-100 group-hover:bg-[position:-100%_0]" />
       <div className="relative flex flex-col items-center gap-6 px-8 py-10 text-center sm:flex-row sm:justify-between sm:px-12 sm:text-left">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-teal-400/30 bg-teal-400/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-teal-300">
@@ -62,6 +64,7 @@ function InfoBanner({ data, className = "" }: { data: InfoBannerData; className?
           </MagneticButton>
         </div>
       </div>
+      <div className="pointer-events-none absolute bottom-5 left-8 right-8 h-px origin-left scale-x-0 bg-gradient-to-r from-teal-400 to-transparent transition-transform duration-500 group-hover:scale-x-100 sm:left-12 sm:right-12" />
     </div>
   );
 }
